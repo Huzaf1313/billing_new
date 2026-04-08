@@ -4,28 +4,29 @@ import { BaseEntity, Column, CreateDateColumn, Entity, PrimaryGeneratedColumn, U
 @Entity('user')
 export class UserEntity extends BaseEntity {
     @PrimaryGeneratedColumn("increment")
-    id: number | undefined;
+    id!: number;
 
     @Column({
         type: 'varchar', name: 'first_name', nullable: false
     })
-    firstName: string | undefined;
+    firstName!: string;
 
     @Column({
         type: 'varchar', name: 'last_name', nullable: false
     })
-    lastName: string | undefined;
+    lastName!: string;
 
     @Column({
         type: 'varchar', name: 'email', nullable: false, unique: true
     })
-    email: string | undefined;
+    email!: string;
 
     @Column({
         type: 'varchar', name: 'password', nullable: false
     })
-    password: string | undefined;
- @CreateDateColumn({ type: 'timestamp', name: 'created_at' })
+    password!: string;
+
+    @CreateDateColumn({ type: 'timestamp', name: 'created_at' })
     public createdAt!: Date;
 
     @UpdateDateColumn({ type: 'timestamp', name: 'updated_at' })
