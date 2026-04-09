@@ -44,6 +44,7 @@ export class AuthService {
       'SECRET_KEY',
       { expiresIn: '1d' },
     );
+    
 
     return {
       accessToken: token,
