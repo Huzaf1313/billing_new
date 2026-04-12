@@ -1,6 +1,7 @@
 import { PassportStrategy } from '@nestjs/passport';
 import { ExtractJwt, Strategy } from 'passport-jwt';
 import { Request } from 'express';
+import { ConfigService } from '@nestjs/config';
 import { Injectable, UnauthorizedException } from '@nestjs/common';
 import { JwtPayload } from '../types';
 
@@ -9,13 +10,21 @@ export class RefreshTokenStrategy extends PassportStrategy(
   Strategy,
   'jwt-refresh',
 ) {
-  constructor() {
+  constructor(
+    private readonly configService: ConfigService,
+  ) {
+    const secret = configService.get<string>('JWT_REFRESH_SECRET');
+
+    if (!secret) {
+      throw new Error('Missing JWT_REFRESH_SECRET environment variable');
+    }
+
     super({
       jwtFromRequest: ExtractJwt.fromAuthHeaderAsBearerToken(),
-      secretOrKey: process.env.JWT_REFRESH_SECRET,
+      secretOrKey: secret,
       passReqToCallback: true,
-      ignoreExpiration: false, // ✅ important
-    });
+      ignoreExpiration: false,
+    } as any);
   }
 
   validate(req: Request, payload: JwtPayload) {
