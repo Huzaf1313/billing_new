@@ -1,4 +1,9 @@
-import { HealthCheckController } from './health-check.controller';
-import { AuthController } from './auth.controller';
+import { adminControllers } from "./admin";
+import { AuthController } from "./auth.controller";
+import { HealthCheckController } from "./health-check.controller";
 
-export const controllers = [HealthCheckController, AuthController];
+export const controllers = [
+    HealthCheckController,
+    AuthController,
+    ...adminControllers,
+]
